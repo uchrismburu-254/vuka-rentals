@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Vuka</string>
+    <string name="secure_checkout">Secure Checkout</string>
+    <string name="phone_hint">Phone Number (254...)</string>
+    <string name="amount_hint">Amount (KES)</string>
+    <string name="pay_now">LIPA NA M-PESA</string>
+    <string name="rent_now">RENT NOW</string>
+    <string name="premium_hybrid_rentals">Premium Hybrid Rentals</string>
+</resources>
