@@ -14,12 +14,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.vukacarrental.viewmodel.DashboardViewModel
 import kotlinx.coroutines.launch
+import com.google.firebase.auth.FirebaseAuth
 
 class DashboardFragment : Fragment() {
 
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
     private lateinit var viewModel: DashboardViewModel
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,7 +34,19 @@ class DashboardFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         
+        auth = FirebaseAuth.getInstance()
         viewModel = ViewModelProvider(this)[DashboardViewModel::class.java]
+
+        // Dynamic greeting based on auth state
+        val userEmail = auth.currentUser?.email
+        if (userEmail != null) {
+            binding.tvGreeting.text = "Hello, ${userEmail.substringBefore("@")}"
+        }
+
+        binding.btnLogout.setOnClickListener {
+            auth.signOut()
+            findNavController().navigate(R.id.action_dashboardFragment_to_landingFragment)
+        }
         
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {

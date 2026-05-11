@@ -37,11 +37,23 @@ import com.example.vukacarrental.ui.theme.ElectricBlue
 import com.example.vukacarrental.ui.theme.GreyDark
 import com.example.vukacarrental.ui.theme.GreyLight
 import com.example.vukacarrental.ui.theme.VukaCarRentalTheme
+import com.google.firebase.auth.FirebaseAuth
 
 class LandingFragment : Fragment() {
 
     private var _binding: FragmentLandingBinding? = null
     private val binding get() = _binding!!
+    private lateinit var auth: FirebaseAuth
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        auth = FirebaseAuth.getInstance()
+        
+        // Check if user is already signed in (real-time auth persistence)
+        if (auth.currentUser != null) {
+            findNavController().navigate(R.id.action_landingFragment_to_dashboardFragment)
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

@@ -31,17 +31,26 @@ class LoginFragment : Fragment() {
         auth = FirebaseAuth.getInstance()
 
         binding.btnLogin.setOnClickListener {
-            val email = binding.etEmail.text.toString()
-            val password = binding.etPassword.text.toString()
+            val email = binding.etEmail.text.toString().trim()
+            val password = binding.etPassword.text.toString().trim()
+
+            android.util.Log.d("LoginFragment", "Login clicked: $email")
 
             if (email.isNotEmpty() && password.isNotEmpty()) {
                 auth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener { task ->
                         if (task.isSuccessful) {
-                            Toast.makeText(requireContext(), "Login Successful", Toast.LENGTH_SHORT).show()
-                            findNavController().navigate(R.id.action_loginFragment_to_adminFragment)
+                            android.util.Log.d("LoginFragment", "Login success")
+                            if (isAdded) {
+                                Toast.makeText(requireContext(), "Login Successful", Toast.LENGTH_SHORT).show()
+                                findNavController().navigate(R.id.action_loginFragment_to_adminFragment)
+                            }
                         } else {
-                            Toast.makeText(requireContext(), "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                            val errorMsg = task.exception?.message ?: "Unknown error"
+                            android.util.Log.e("LoginFragment", "Login failed: $errorMsg")
+                            if (isAdded) {
+                                Toast.makeText(requireContext(), "Login Error: $errorMsg", Toast.LENGTH_LONG).show()
+                            }
                         }
                     }
             } else {

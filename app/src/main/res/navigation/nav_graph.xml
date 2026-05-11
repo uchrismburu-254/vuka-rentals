@@ -29,6 +29,11 @@
         <action
             android:id="@+id/action_loginFragment_to_adminFragment"
             app:destination="@id/adminFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
@@ -54,6 +59,11 @@
         <action
             android:id="@+id/action_dashboardFragment_to_myBookingsFragment"
             app:destination="@id/myBookingsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_landingFragment"
+            app:destination="@id/landingFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment

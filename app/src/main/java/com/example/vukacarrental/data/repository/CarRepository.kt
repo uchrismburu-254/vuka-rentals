@@ -18,6 +18,22 @@ object CarRepository {
         _cars.value = current
     }
 
+    fun updateCar(updatedCar: CarResponse) {
+        val current = _cars.value.toMutableList()
+        val index = current.indexOfFirst { it.id == updatedCar.id }
+        if (index != -1) {
+            current[index] = updatedCar
+            _cars.value = current
+        }
+    }
+
+    fun removeCar(carId: Int) {
+        val current = _cars.value.toMutableList()
+        if (current.removeIf { it.id == carId }) {
+            _cars.value = current
+        }
+    }
+
     fun getSampleFleet(): List<CarResponse> {
         val baseUrl = "android.resource://com.example.vukacarrental/drawable/"
         return listOf(

@@ -32,15 +32,18 @@ class RegisterFragment : Fragment() {
         auth = FirebaseAuth.getInstance()
 
         binding.btnRegister.setOnClickListener {
-            val name = binding.etFullName.text.toString()
-            val email = binding.etEmailRegister.text.toString()
-            val phone = binding.etPhone.text.toString()
-            val password = binding.etPasswordRegister.text.toString()
+            val name = binding.etFullName.text.toString().trim()
+            val email = binding.etEmailRegister.text.toString().trim()
+            val phone = binding.etPhone.text.toString().trim()
+            val password = binding.etPasswordRegister.text.toString().trim()
+
+            android.util.Log.d("RegisterFragment", "Register clicked: $email")
 
             if (name.isNotEmpty() && email.isNotEmpty() && phone.isNotEmpty() && password.isNotEmpty()) {
                 auth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener { task ->
                         if (task.isSuccessful) {
+                            android.util.Log.d("RegisterFragment", "Register success")
                             val userId = auth.currentUser?.uid
                             val userMap = hashMapOf(
                                 "name" to name,
@@ -54,12 +57,23 @@ class RegisterFragment : Fragment() {
                                     .child(userId)
                                     .setValue(userMap)
                                     .addOnSuccessListener {
-                                        Toast.makeText(requireContext(), "Registration Successful", Toast.LENGTH_SHORT).show()
-                                        findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+                                        if (isAdded) {
+                                            Toast.makeText(requireContext(), "Registration Successful", Toast.LENGTH_SHORT).show()
+                                            findNavController().navigate(R.id.action_registerFragment_to_loginFragment)
+                                        }
+                                    }
+                                    .addOnFailureListener { e ->
+                                        if (isAdded) {
+                                            Toast.makeText(requireContext(), "Database Error: ${e.message}", Toast.LENGTH_LONG).show()
+                                        }
                                     }
                             }
                         } else {
-                            Toast.makeText(requireContext(), "Error: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                            val errorMsg = task.exception?.message ?: "Unknown error"
+                            android.util.Log.e("RegisterFragment", "Register failed: $errorMsg")
+                            if (isAdded) {
+                                Toast.makeText(context, "Registration Error: $errorMsg", Toast.LENGTH_LONG).show()
+                            }
                         }
                     }
             } else {
