@@ -214,7 +214,7 @@ class LandingFragment : Fragment() {
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Powered by Kotlin & Django",
+                    text = "Powered by Kotlin",
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.labelSmall,
